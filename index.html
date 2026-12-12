@@ -499,15 +499,20 @@ roroa.style.top = rect.top + "px";
 
 <script src="common.js"></script>
 <script>
-fetch("news.json")
-  .then(response => response.json())
+fetch("./news.json")
+  .then(response => {
+    if (!response.ok) {
+      throw new Error("読み込み失敗: " + response.status);
+    }
+    return response.json();
+  })
   .then(news => {
     const list = document.getElementById("newsList");
     list.innerHTML = "";
 
     news.slice(0, 5).forEach(item => {
-    article.className = "news-item";
       const article = document.createElement("div");
+      article.className = "news-item";
 
       const date = document.createElement("small");
       date.textContent = item.date + " [" + item.category + "]";
@@ -522,7 +527,8 @@ fetch("news.json")
       list.appendChild(article);
     });
   })
-  .catch(() => {
+  .catch(error => {
+    console.error(error);
     document.getElementById("newsList").textContent =
       "お知らせを読み込めませんでした。";
   });
