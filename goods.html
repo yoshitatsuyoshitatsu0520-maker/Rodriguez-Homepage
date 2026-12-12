@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>グッズ一覧</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(45deg, #e6a9c0, #dcdcdc, #a8b8d8);
+  background-size: 200% 200%;
+  animation: bgMove 3s infinite alternate;
+
+  font-family: "Comic Sans MS", cursive;
+  text-align: center;
+
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+/* 背景アニメ */
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* タイトル */
+h1 {
+  color: white;
+  text-shadow: 0 0 10px hotpink;
+  font-size: 40px;
+}
+
+.subtitle {
+  color: white;
+  font-weight: bold;
+  text-shadow: 0 0 5px hotpink;
+}
+
+/* セクションタイトル */
+.section-title {
+  color: white;
+  text-shadow: 0 0 10px hotpink;
+  font-size: 28px;
+  margin-top: 55px;
+}
+
+/* 商品一覧 */
+.goods-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* 商品カード */
+.goods-card {
+  display: flex;
+  flex-direction: column;
+
+  width: 280px;
+  min-height: 340px;
+
+  background: white;
+  border-radius: 20px;
+  padding: 15px;
+
+  text-decoration: none;
+  color: black;
+
+  box-shadow: 0 0 10px pink;
+  transition: 0.3s;
+  position: relative;
+  z-index: 1;
+}
+
+.goods-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px hotpink;
+  z-index: 10;
+}
+
+/* 商品画像 */
+.goods-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  border-radius: 15px;
+  margin-top: 10px;
+  background: #fff5fa;
+}
+
+/* 商品名 */
+.goods-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 10px;
+  color: #d94d91;
+}
+
+/* 説明 */
+.goods-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 8px 0;
+  color: #555;
+}
+
+/* 価格 */
+.goods-price {
+  color: #d94d91;
+  font-weight: bold;
+  margin: 5px 0;
+}
+
+/* 購入ボタン */
+.goods-link {
+  display: block;
+  margin-top: auto;
+  padding: 10px;
+
+  background: #fff0f7;
+  color: #c34e83;
+
+  border-radius: 15px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+
+  transition: 0.3s;
+}
+
+.goods-link:hover {
+  background: hotpink;
+  color: white;
+  box-shadow: 0 0 15px pink;
+}
+
+/* NEWバッジ */
+.new-badge {
+  position: absolute;
+  top: -7px;
+  left: -12px;
+
+  background: linear-gradient(45deg, #ff8fd1, #ffb6e6);
+  color: white;
+
+  font-size: 14px;
+  font-weight: bold;
+  padding: 6px 14px;
+
+  border-radius: 20px;
+  box-shadow: 0 0 10px hotpink;
+
+  transform: rotate(-15deg);
+  z-index: 10;
+
+  animation: newGlow 0.8s infinite alternate;
+}
+
+@keyframes newGlow {
+  0% {
+    transform: rotate(-15deg) scale(1);
+    box-shadow: 0 0 10px #ff9bd5;
+  }
+  100% {
+    transform: rotate(-15deg) scale(1.1);
+    box-shadow: 0 0 25px #ffb6e6;
+  }
+}
+
+/* トップへ戻る */
+.back {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+
+  width: 180px;
+  height: 45px;
+  line-height: 45px;
+
+  font-size: 14px;
+
+  background: white;
+  border-radius: 15px;
+
+  color: black;
+  text-decoration: none;
+
+  box-shadow: 0 0 10px pink;
+  z-index: 999;
+  transition: 0.3s;
+}
+
+.back:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px hotpink;
+}
+
+/* 猫カーソル */
+#rodoCursor {
+  position: fixed;
+  width: 60px;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ハート */
+.heart {
+  position: fixed;
+  bottom: -50px;
+  font-size: 24px;
+  pointer-events: none;
+  animation: floatHeart linear forwards;
+  z-index: -1;
+  opacity: 0.7;
+  color: white;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-120vh) translateX(30px) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* 商品がない場合 */
+.empty {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 20px;
+  box-shadow: 0 0 10px pink;
+}
+
+/* スマホ対応 */
+@media (max-width: 950px) {
+  .goods-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 30px;
+    margin-top: 75px;
+  }
+
+  .goods-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 0 10px;
+  }
+
+  .goods-card {
+    width: 100%;
+    min-height: 300px;
+    padding: 10px;
+  }
+
+  .goods-card img {
+    height: 120px;
+  }
+
+  .goods-title {
+    font-size: 15px;
+  }
+
+  .goods-desc {
+    font-size: 11px;
+  }
+
+  .goods-price {
+    font-size: 13px;
+  }
+
+  .goods-link {
+    font-size: 12px;
+  }
+
+  .back {
+    width: 140px;
+    height: 40px;
+    line-height: 40px;
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>グッズ一覧</h1>
+
+
+<a href="index.html" class="back">← トップへ戻る</a>
+
+
+<!-- ========================= -->
+<!-- 🧸 オリジナルグッズ -->
+<!-- ========================= -->
+
+<h2 class="section-title">オリジナルグッズ</h2>
+
+<div class="goods-list" id="goodsList"></div>
+
+
+<!-- ========================= -->
+<!-- 💬 LINEスタンプ -->
+<!-- ========================= -->
+
+<h2 class="section-title">LINEスタンプ💬</h2>
+
+<div class="goods-list" id="stickerList"></div>
+
+
+<!-- 猫カーソル -->
+<img id="rodoCursor" src="images/neko.jpg" alt="">
+
+<audio id="bgm" src="chiisanaomochabako.mp3" loop></audio>
+<audio id="clickSE" src="cat.mp3" preload="auto"></audio>
+
+
+<script>
+
+// ========================================
+// 🧸 商品データ
+// ========================================
+
+const goods = [
+
+  {
+    name: "商品サンプル",
+    description: "オリジナルグッズの紹介文です！",
+    price: "￥300～4,000",
+    image: "images/goods/3a9e51ba-0059-4c3a-bf7d-38a29584dc5f.jfif",
+    link: "https://rodriguez0520.booth.pm//",
+    isNew: false
+  },
+
+  // 商品を追加する場合はここに追加！
+
+
+];
+
+
+// ========================================
+// 💬 LINEスタンプデータ
+// ========================================
+
+const stickers = [
+
+  {
+    name: "LINEスタンプ サンプル",
+    description: "（※準備中です）モブ山鬼畜丸のLINEスタンプ！",
+    price: "価格は販売ページで確認",
+    image: "images/goods/625a1760-1c83-4cfa-8dd5-8ab53bbfc9c1.jfif",
+    link: "https://example.com",
+    isNew: true
+  },
+
+  // スタンプを追加する場合はここに追加！
+
+
+];
+
+
+// ========================================
+// 🖼️ カード生成
+// ========================================
+
+function createCards(items, targetId) {
+
+  const target = document.getElementById(targetId);
+
+  if (items.length === 0) {
+    target.innerHTML =
+      '<p class="empty">現在掲載中の商品はありません！</p>';
+    return;
+  }
+
+  items.forEach(item => {
+
+    const card = document.createElement("div");
+    card.className = "goods-card";
+
+    // NEWバッジ
+    if (item.isNew) {
+      const badge = document.createElement("div");
+      badge.className = "new-badge";
+      badge.textContent = "NEW!";
+      card.appendChild(badge);
+    }
+
+    // 画像
+    const image = document.createElement("img");
+    image.src = item.image;
+    image.alt = item.name;
+    image.loading = "lazy";
+
+    image.onerror = () => {
+      image.style.display = "none";
+    };
+
+    // 商品名
+    const title = document.createElement("div");
+    title.className = "goods-title";
+    title.textContent = item.name;
+
+    // 説明
+    const desc = document.createElement("div");
+    desc.className = "goods-desc";
+    desc.textContent = item.description;
+
+    // 価格
+    const price = document.createElement("div");
+    price.className = "goods-price";
+    price.textContent = item.price;
+
+    // リンク
+    const link = document.createElement("a");
+    link.className = "goods-link";
+    link.href = item.link;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "商品を見る ↗";
+
+    card.append(image, title, desc, price, link);
+    target.appendChild(card);
+
+  });
+
+}
+
+
+// ========================================
+// 🚀 表示
+// ========================================
+
+createCards(goods, "goodsList");
+createCards(stickers, "stickerList");
+
+
+// ========================================
+// 🐱 猫カーソル
+// ========================================
+
+const cursor = document.getElementById("rodoCursor");
+
+document.addEventListener("mousemove", e => {
+  cursor.style.left = e.clientX + 10 + "px";
+  cursor.style.top = e.clientY + 10 + "px";
+});
+
+if ("ontouchstart" in window) {
+  cursor.style.display = "none";
+}
+
+
+// ========================================
+// 💗 ハート演出
+// ========================================
+
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.textContent = "♥";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration =
+    (4 + Math.random() * 4) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 8000);
+
+}
+
+setInterval(createHeart, 1200);
+
+</script>
+
+<script src="common.js"></script>
+
+</body>
+</html>
