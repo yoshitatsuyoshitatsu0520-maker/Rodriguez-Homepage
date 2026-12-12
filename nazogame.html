@@ -115,11 +115,12 @@ function triggerEvent() {
   neko.style.display = "none";
 
   // BGM
-  bgm.volume = 0.3;
-  bgm.currentTime = 0;
-  bgm.play().catch(() => {
-    console.log("BGMを再生できませんでした");
-  });
+ bgm.volume = 0.3;
+bgm.currentTime = 0;
+
+bgm.play().catch(error => {
+  console.log("BGM再生エラー:", error);
+});
 
   // 画面フラッシュ
   document.body.style.background = "white";
@@ -209,27 +210,35 @@ function triggerEvent() {
   document.head.appendChild(style);
 
   // 画面をクリア表示に
-  setTimeout(() => {
-    document.body.innerHTML = `
-      <audio id="partyBGM" src="summer.mp3" loop></audio>
-      <div class="clear-content">
-        <h1 class="clear-title">
-          🎉🎉🎉クリアにゃーーー！！！🎉🎉🎉
-        </h1>
-        <p class="clear-sub">やるやんｗｗｗｗｗ</p>
-        <h2>祝え祝えーー！！！！！！</h2>
-        <p style="font-size:24px;">🏆 GAME CLEAR 🏆</p>
-        <p style="font-weight:bold;">
-          ちなみに合言葉は「rodo」
-        </p>
-        <button class="clear-button"
-          onclick="location.href='index.html'">
-          戻る
-        </button>
-      </div>
-    `;
-  }, 300);
+setTimeout(() => {
 
+  // body全体ではなく、表示部分だけ変更する
+  const content = document.createElement("div");
+  content.className = "clear-content";
+
+  content.innerHTML = `
+    <h1 class="clear-title">
+      🎉🎉🎉クリアにゃーーー！！！🎉🎉🎉
+    </h1>
+
+    <p class="clear-sub">やるやんｗｗｗｗｗ</p>
+    <h2>祝え祝えーー！！！！！！</h2>
+    <p style="font-size:24px;">🏆 GAME CLEAR 🏆</p>
+
+    <p style="font-weight:bold;">
+      ちなみに合言葉は「rodo」
+    </p>
+
+    <button class="clear-button"
+      onclick="location.href='index.html'">
+      戻る
+    </button>
+  `;
+
+  // bodyの中身を消すが、BGMは退避して残す
+  document.body.replaceChildren(bgm, content);
+
+}, 300);
   // 猫の紙吹雪
   confettiTimer = setInterval(() => {
     if (gameOver) return;
