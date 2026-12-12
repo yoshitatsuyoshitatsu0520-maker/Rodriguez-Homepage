@@ -230,6 +230,34 @@ opacity: 0;
     z-index: 0;
 
 }
+/* NEWS */
+.card {
+  background: white;
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 0 10px pink;
+}
+
+.card h2 {
+  color: hotpink;
+}
+
+.news-item {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px dashed pink;
+}
+
+.news-item small {
+  color: #d66a9c;
+}
+
+.news-item h3 {
+  color: #e05b99;
+  margin: 5px 0;
+}
 </style>
 </head>
 
@@ -257,7 +285,11 @@ opacity: 0;
 <button class="button" onclick="collapse()">絶対に押すな</button>
 
 <img src="neko2.jpg" id="secretGameBtn">
-
+<!-- NEWS -->
+<div class="card">
+  <h2>NEWS</h2>
+  <div id="newsList">読み込み中...</div>
+</div>
 <!-- 隠し入力欄 -->
 <div id="secretBox">
   <p style="color:white;">合言葉は？</p>
@@ -466,6 +498,34 @@ roroa.style.top = rect.top + "px";
 </script>
 
 <script src="common.js"></script>
+<script>
+fetch("news.json")
+  .then(response => response.json())
+  .then(news => {
+    const list = document.getElementById("newsList");
+    list.innerHTML = "";
 
+    news.slice(0, 5).forEach(item => {
+    article.className = "news-item";
+      const article = document.createElement("div");
+
+      const date = document.createElement("small");
+      date.textContent = item.date + " [" + item.category + "]";
+
+      const title = document.createElement("h3");
+      title.textContent = item.title;
+
+      const text = document.createElement("p");
+      text.textContent = item.text;
+
+      article.append(date, title, text);
+      list.appendChild(article);
+    });
+  })
+  .catch(() => {
+    document.getElementById("newsList").textContent =
+      "お知らせを読み込めませんでした。";
+  });
+</script>
 </body>
 </html>
