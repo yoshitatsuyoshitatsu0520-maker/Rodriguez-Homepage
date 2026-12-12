@@ -88,16 +88,16 @@ window.addEventListener("load", () => {
       img.style.left = (x + 15) + "px";
       img.style.top = (y + 15) + "px";
 
-      img.src = "neko.jpg";
+      img.src = "images/neko.jpg";
 
       clearTimeout(idleTimer);
       idleTimer = setTimeout(() => {
-        img.src = "zizii.jpg";
+        img.src = "images/zizii.jpg";
       }, 3000);
     });
 
     idleTimer = setTimeout(() => {
-      img.src = "zizii.jpg";
+      img.src = "images/zizii.jpg";
     }, 3000);
   }
 

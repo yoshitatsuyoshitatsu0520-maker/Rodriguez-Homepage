@@ -284,7 +284,7 @@ opacity: 0;
 
 <button class="button" onclick="collapse()">絶対に押すな</button>
 
-<img src="neko2.jpg" id="secretGameBtn">
+<img src="images/neko2.jpg" id="secretGameBtn">
 <!-- NEWS -->
 <div class="card">
   <h2>NEWS</h2>
@@ -301,8 +301,8 @@ opacity: 0;
   <button onclick="checkSecret()" style="margin-left:10px; padding:10px 15px; border:none; border-radius:10px;">OK</button>
 </div>
 
-<img id="rodoCursor" src="neko.jpg">
-<img id="roroaRun" src="roroa.png">
+<img id="rodoCursor" src="images/neko.jpg">
+<img id="roroaRun" src="images/roroa.png">
 
 <div id="roroaBubble"></div>
 <script>
@@ -413,7 +413,7 @@ bubble.style.opacity = "0";
     roroaTimer = setTimeout(()=>{
         roroa.style.display="none";
         bubble.style.display="none";
-        roroa.src="roroa.png";
+        roroa.src="images/roroa.png";
     },5000);
 
 }
@@ -445,7 +445,7 @@ roroa.getAnimations().forEach(a => a.cancel());
 roroa.style.left = rect.left + "px";
 roroa.style.top = rect.top + "px";
     // 表情変更
-    roroa.src="roroa2.png";
+    roroa.src="images/roroa2.png";
 
     // セリフ
     bubble.innerText =
@@ -490,7 +490,7 @@ roroa.style.top = rect.top + "px";
         roroa.style.opacity = "0";
         roroa.style.transform = "scale(1)";
 
-        roroa.src = "roroa.png";
+        roroa.src = "images/roroa.png";
 
     },500);
 
