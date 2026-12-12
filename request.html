@@ -1,7 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>有償依頼について</title>
 
 <style>
@@ -13,6 +15,7 @@ body {
   font-family: "Comic Sans MS", cursive;
   max-width: 700px;
   margin: 0 auto;
+  padding: 0 12px;
   text-align: center;
   color: #333;
 }
@@ -28,7 +31,6 @@ h1 {
   text-shadow: 0 0 10px hotpink;
 }
 
-/* セクションカード */
 .card {
   background: white;
   margin: 20px auto;
@@ -38,24 +40,34 @@ h1 {
   text-align: left;
 }
 
-/* 見出し */
 h2 {
   color: hotpink;
   font-size: 18px;
   margin-bottom: 10px;
 }
 
-/* ボタン */
+h3 {
+  color: #d66a9c;
+  font-size: 15px;
+  margin-top: 20px;
+}
+
+p, li {
+  line-height: 1.8;
+}
+
+ul {
+  padding-left: 22px;
+}
+
 .button {
   display: inline-block;
-  margin-top: 10px;
+  margin: 10px 5px;
   padding: 12px 20px;
-
   background: black;
   color: white;
   border-radius: 15px;
   text-decoration: none;
-
   transition: 0.3s;
 }
 
@@ -64,19 +76,45 @@ h2 {
   box-shadow: 0 0 15px hotpink;
 }
 
-/* 画像ギャラリー */
+/* Pixivボタン */
+.button.pixiv {
+  background-color: #42b5ff;
+}
+
+/* Skebボタン */
+.button.skeb {
+  background-color: #28b8a6;
+}
+
+/* ホバー時 */
+.button.pixiv:hover {
+  background-color: #219de8;
+  box-shadow: 0 0 15px #42b5ff;
+}
+
+.button.skeb:hover {
+  background-color: #159987;
+  box-shadow: 0 0 15px #28b8a6;
+}
+.intro-text {
+  color: white;
+  -webkit-text-stroke: 1px transparent;
+  paint-order: stroke fill;
+  text-shadow:
+    0 0 5px hotpink,
+    0 0 15px hotpink;
+}
+.note {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
 .gallery {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
 }
 
-#rodoCursor {
-  position: fixed;
-  width: 60px;
-  pointer-events: none;
-  z-index: 9999;
-}
 .gallery img {
   width: 100%;
   border-radius: 10px;
@@ -88,21 +126,16 @@ h2 {
   transform: scale(1.05);
 }
 
-/* 戻る */
 .back {
   position: fixed;
   top: 20px;
   right: 20px;
-
   width: 180px;
   height: 45px;
   line-height: 45px;
-
   font-size: 14px;
-
   background: white;
   border-radius: 15px;
-
   box-shadow: 0 0 10px pink;
   text-decoration: none;
   color: black;
@@ -114,10 +147,11 @@ h2 {
   box-shadow: 0 0 20px hotpink;
 }
 
-/* 小さい補足 */
-.note {
-  font-size: 12px;
-  opacity: 0.7;
+#rodoCursor {
+  position: fixed;
+  width: 60px;
+  pointer-events: none;
+  z-index: 9999;
 }
 
 .heart {
@@ -126,9 +160,8 @@ h2 {
   font-size: 24px;
   pointer-events: none;
   animation: floatHeart linear forwards;
-  z-index: -1;   /* 背景に表示 */
+  z-index: -1;
   opacity: 0.7;
-
   color: white;
 }
 
@@ -137,71 +170,243 @@ h2 {
     transform: translateY(0) scale(0.8);
     opacity: 0;
   }
-
-  15% {
-    opacity: 0.8;
-  }
-
+  15% { opacity: 0.8; }
   100% {
     transform: translateY(-120vh) translateX(30px) scale(1.4);
     opacity: 0;
   }
 }
+
+.price {
+  background: #fff0f6;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 10px 0;
+}
+
+.price strong {
+  color: #e05b99;
+}
+
+@media (max-width: 500px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .back {
+    width: 115px;
+    height: 38px;
+    line-height: 38px;
+    font-size: 12px;
+    top: 10px;
+    right: 10px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+}
 </style>
 </head>
 
+
 <body>
-<audio id="bgm" src="chiisanaomochabako.mp3"></audio>
+
+<audio id="bgm" src="chiisanaomochabako.mp3" loop></audio>
 <audio id="clickSE" src="cat.mp3" preload="auto"></audio>
 
 <h1>有償依頼について</h1>
+<p class="intro-text">
+ご覧いただきありがとうございます！<br>
+イラストの有償依頼に関するガイドラインです。<br>
+ご依頼をご検討の方は、以下をご確認ください。
+</p>
 
+<!-- 1. ご依頼について -->
 <div class="card">
-<h2>■ 依頼受付について</h2>
+<h2>■ ご依頼について</h2>
 <p>
-有償依頼を受け付けています💪<br>
-イラスト制作・キャラクターデザインなど対応可能です。
+イラストの有償依頼を受け付けています！<br>
+ご依頼は以下の2種類からどうぞ。
 </p>
-<p class="note">
-※内容によってはお受けできない場合があります！
-</p>
+<ul>
+<li>Skeb経由での依頼</li>
+<li>pixivのリクエスト機能からの依頼</li>
+</ul>
 </div>
 
+<!-- 2. 依頼先 -->
 <div class="card">
-<h2>■ 依頼方法</h2>
-<p>
-詳細はこちらをご確認ください👇
-</p>
+<h2>■ 依頼先・お問い合わせ</h2>
+<p>ご依頼はこちらから！</p>
 
-<a class="button"
-href="https://x.com/yoshitatsu_iei/status/1992859471887179898?s=61"
-target="_blank">
-Xで詳細を見る
+<a class="button skeb"
+href="https://skeb.jp/@yoshitatsu_iei"
+target="_blank" rel="noopener noreferrer">
+Skeb
 </a>
+<a class="button pixiv"
+href="https://www.pixiv.net/users/106810481/request"
+target="_blank" rel="noopener noreferrer">
+Pixiv
+</a>
+
+
+
 </div>
 
+<!-- 3. イラストサンプル -->
 <div class="card">
 <h2>■ イラストサンプル</h2>
+
 <div class="gallery">
-  <img src="e1.jpg">
-  <img src="e6.jpg">
-  <img src="e3.jpg">
-  <img src="e4.jpg">
-  <img src="e8.jpg">
-  <img src="e2.jpg">
-  <img src="e7.jpg">
-  <img src="e5.jpg">
-  <img src="e9.jpg">
-  <img src="e10.jpg">
-  <img src="e11.jpg">
+<img src="e1.jpg" alt="イラストサンプル1">
+<img src="e6.jpg" alt="イラストサンプル2">
+<img src="e3.jpg" alt="イラストサンプル3">
+<img src="e4.jpg" alt="イラストサンプル4">
+<img src="e13.jpg" alt="イラストサンプル11">
+<img src="e2.jpg" alt="イラストサンプル6">
+<img src="e7.jpg" alt="イラストサンプル7">
+<img src="e5.jpg" alt="イラストサンプル8">
+<img src="e9.jpg" alt="イラストサンプル9">
+<img src="e10.jpg" alt="イラストサンプル10">
+<img src="e11.jpg" alt="イラストサンプル11">
+<img src="e12.jpg" alt="イラストサンプル10">
+<img src="e8.jpg" alt="イラストサンプル11">
+<img src="e14.jpg" alt="イラストサンプル9">
+<img src="e15.jpg" alt="イラストサンプル10">
+<img src="e16.jpg" alt="イラストサンプル11">
 </div>
 </div>
+
+<!-- 4. 料金 -->
+<div class="card">
+<h2>■ 料金について</h2>
+<p>
+制作料金は2,000円～15,000円以上が目安です。
+</p>
+
+<h3>基本料金</h3>
+
+<div class="price">
+<strong>かんたんなえ</strong><br>2,000円～
+</div>
+<div class="price">
+<strong>きほん</strong><br>3,000円～
+</div>
+<div class="price">
+<strong>むずかしいえ</strong><br>5,000円～
+</div>
+<div class="price">
+<strong>特別制作・大型案件</strong><br>15,000円～
+</div>
+
+<h3>料金変動について</h3>
+<ul>
+<li>キャラクターの人数</li>
+<li>背景の描き込み量</li>
+<li>構図・演出の複雑さ</li>
+<li>描き込み量・制作難易度</li>
+<li>その他、ご依頼内容に応じた制作負担</li>
+</ul>
+<p class="note">
+※具体的な料金は個別のお見積もりとなります。
+</p>
+</div>
+
+<!-- 5. 受付件数 -->
+<div class="card">
+<h2>■ 受付件数について</h2>
+<ul>
+<li>受付件数に固定の上限は設けていません。</li>
+<li>制作状況やスケジュールに応じて受付を調整いたします。</li>
+<li>受付状況によっては一時的に募集を停止する場合があります。</li>
+</ul>
+</div>
+
+<!-- 6. 納品 -->
+<div class="card">
+<h2>■ 納品について</h2>
+<ul>
+<li>納期の目安：1～3週間程度</li>
+<li>制作内容やスケジュールによって納期が変動する場合があります。</li>
+<li>納品形式：基本的にPNG形式</li>
+<li>その他の形式をご希望の場合は事前にご相談ください。</li>
+</ul>
+</div>
+
+<!-- 7. 制作・修正 -->
+<div class="card">
+<h2>■ 制作・修正について</h2>
+<ul>
+<li>お支払い確認後、制作を開始いたします。</li>
+<li>ラフ段階での修正は2回まで無料です。</li>
+<li>完成後の軽微な修正についても無料で対応いたします。</li>
+<li>こちらの制作ミスについては無償で修正いたします。</li>
+<li>完成後の大幅な変更は、追加料金が発生する場合があります。</li>
+<li>基本的な進捗報告はラフ完成時に行います。</li>
+</ul>
+</div>
+
+<!-- 8. 使用範囲・著作権 -->
+<div class="card">
+<h2>■ 使用範囲・著作権について</h2>
+<ul>
+<li>納品した作品の著作権はロドに帰属します。</li>
+<li>SNSアイコン・ヘッダー・動画サムネイルなどの個人利用が可能です。</li>
+<li>商用利用も可能です。</li>
+<li>グッズ制作・販売や収益化コンテンツへの利用も可能です。</li>
+<li>大量生産・販売の場合も基本的に追加料金は発生しません。</li>
+<li>自作発言・無断転載・無断再配布は禁止です。</li>
+<li>AI学習への利用は禁止です。</li>
+<li>作品は原則としてロドのSNS等に掲載します。</li>
+<li>非公開をご希望の場合は、ご依頼時にお伝えください。</li>
+</ul>
+</div>
+
+<!-- 9. 受付ジャンル -->
+<div class="card">
+<h2>■ 受付可能なジャンルについて</h2>
+<ul>
+<li>オリジナルキャラクター</li>
+<li>二次創作・版権キャラクター</li>
+<li>夢絵</li>
+<li>その他のキャラクターイラスト</li>
+</ul>
+<p class="note">
+※成人向けも可能です。
+</p>
+</div>
+
+<!-- 10. キャンセル -->
+<div class="card">
+<h2>■ キャンセルについて</h2>
+<ul>
+<li>制作開始前のキャンセルについては、状況に応じて対応いたします。</li>
+<li>制作開始後のキャンセルは原則としてお受けできません。</li>
+<li>こちらの都合による制作中止の場合は返金対応いたします。</li>
+</ul>
+</div>
+
+<!-- 11. その他 -->
+<div class="card">
+<h2>■ その他</h2>
+<ul>
+<li>ガイドラインの内容は変更する場合があります。</li>
+<li>ご不明な点がございましたら、DMにてお問い合わせください。</li>
+<li>ご依頼内容によっては、事前に追加の確認を行う場合があります。</li>
+</ul>
+</div>
+
+<p class="intro-text">
+皆様からのご依頼を心よりお待ちしております！<br>
+</p>
 
 <a href="index.html" class="back">← トップへ戻る</a>
-<img id="rodoCursor" src="neko.jpg">
-<audio id="bgm" src="chiisanaomochabako.mp3" loop></audio>
-<audio id="clickSE" src="cat.mp3"></audio>
+
+<img id="rodoCursor" src="neko.jpg" alt="ロドカーソル">
 
 <script src="common.js"></script>
+
 </body>
 </html>
