@@ -1,208 +1,344 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>なにこれ</title>
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
+  margin: 0;
   background: black;
   color: white;
   text-align: center;
   overflow: hidden;
+  font-family: sans-serif;
 }
 
 #neko {
   position: absolute;
   width: 120px;
   cursor: pointer;
+  transition: transform .15s;
+  user-select: none;
+}
+
+#neko:active {
+  transform: scale(.8);
 }
 
 #score {
   position: fixed;
   top: 10px;
   left: 10px;
-  font-size: 20px;
+  font-size: 24px;
+  z-index: 10;
+}
+
+#yamero {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 15px 25px;
+  font-size: 18px;
+  background: red;
+  color: white;
+  border: none;
+  cursor: pointer;
+  z-index: 20;
+  border-radius: 10px;
+}
+
+#yamero:hover {
+  transform: scale(1.1);
+}
+
+button {
+  font-weight: bold;
 }
 </style>
 </head>
 
 <body>
 
-<!-- 🔊 音（ファイル名は英語にする！） -->
-
 <audio id="partyBGM" src="summer.mp3" loop preload="auto"></audio>
 
 <p id="score">0</p>
-<img src="images/neko.jpg" id="neko">
+<img src="images/neko.jpg" id="neko" alt="ねこ">
 
 <script>
 let score = 0;
+let cleared = false;
+let gameOver = false;
+let confettiTimer = null;
+
 const neko = document.getElementById("neko");
 const scoreText = document.getElementById("score");
+const bgm = document.getElementById("partyBGM");
 
 // 初期位置
 moveNeko();
 
+function moveNeko() {
+  const maxX = Math.max(0, window.innerWidth - neko.offsetWidth);
+  const maxY = Math.max(0, window.innerHeight - neko.offsetHeight);
+
+  neko.style.left = Math.random() * maxX + "px";
+  neko.style.top = Math.random() * maxY + "px";
+}
+
+// ねこをクリック
 neko.addEventListener("click", () => {
+  if (cleared || gameOver) return;
+
   score++;
   scoreText.innerText = score;
 
   moveNeko();
 
-  if (score === 10) {
+  if (score >= 10) {
     triggerEvent();
   }
 });
 
-function moveNeko() {
-  neko.style.top = Math.random() * 80 + "%";
-  neko.style.left = Math.random() * 80 + "%";
-}
-
-// 🎉 クリアイベント
+// クリア演出
 function triggerEvent() {
+  if (cleared || gameOver) return;
+  cleared = true;
 
+  // 猫をクリックできなくする
+  neko.style.display = "none";
 
-  // 🎶 BGM（フェードイン）
-  const bgm = document.getElementById("partyBGM");
+  // BGM
+  bgm.volume = 0.3;
+  bgm.currentTime = 0;
+  bgm.play().catch(() => {
+    console.log("BGMを再生できませんでした");
+  });
 
-  if (bgm) {
-    bgm.volume = 0.3;   // ←最初から音出す
-    bgm.currentTime = 0;
-    bgm.play().catch(e => {
-      console.log("再生エラー", e);
-    });
-  }
-
-  // ⚡ フラッシュ
+  // 画面フラッシュ
   document.body.style.background = "white";
-  setTimeout(() => {
-    document.body.style.background = "yellow";
-  }, 100);
 
-  // 🎊 メイン表示
+  setTimeout(() => {
+    document.body.style.background = "#ffe600";
+  }, 120);
+
+  // 演出用CSS
+  const style = document.createElement("style");
+  style.textContent = `
+    body {
+      background: #ffe600;
+      color: #111;
+    }
+
+    .clear-title {
+      font-size: clamp(30px, 7vw, 65px);
+      color: #111;
+      text-shadow:
+        3px 3px white,
+        -3px -3px white,
+        3px -3px white,
+        -3px 3px white;
+      animation: pop 0.6s infinite alternate;
+    }
+
+    .clear-sub {
+      font-size: 25px;
+      color: #111;
+      font-weight: bold;
+      text-shadow: 2px 2px white;
+    }
+
+    .cat-rain {
+      position: fixed;
+      pointer-events: none;
+      width: 65px;
+      animation: fall 3s linear forwards;
+      z-index: 1;
+    }
+
+    .clear-content {
+      position: relative;
+      z-index: 5;
+      padding: 35px 15px;
+    }
+
+    .clear-button {
+      padding: 15px 35px;
+      font-size: 20px;
+      border: 3px solid #111;
+      border-radius: 12px;
+      background: white;
+      color: #111;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 25px;
+    }
+
+    .clear-button:hover {
+      transform: scale(1.1);
+      background: #111;
+      color: white;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(-10vh) rotate(0deg); }
+      to { transform: translateY(115vh) rotate(360deg); }
+    }
+
+    @keyframes pop {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .shaking {
+      animation: shake .15s infinite;
+    }
+  `;
+  document.head.appendChild(style);
+
+  // 画面をクリア表示に
   setTimeout(() => {
     document.body.innerHTML = `
-    <audio id="partyBGM" src="summer.mp3" loop></audio>
-      <h1 style="font-size:60px;">🎉🎉🎉クリアにゃーーー！！！🎉🎉🎉</h1>
-      <p style="font-size:25px;">やるやんｗｗｗｗｗ</p>
+      <audio id="partyBGM" src="summer.mp3" loop></audio>
+      <div class="clear-content">
+        <h1 class="clear-title">
+          🎉🎉🎉クリアにゃーーー！！！🎉🎉🎉
+        </h1>
+        <p class="clear-sub">やるやんｗｗｗｗｗ</p>
+        <h2>祝え祝えーー！！！！！！</h2>
+        <p style="font-size:24px;">🏆 GAME CLEAR 🏆</p>
+        <p style="font-weight:bold;">
+          ちなみに合言葉は「rodo」
+        </p>
+        <button class="clear-button"
+          onclick="location.href='index.html'">
+          戻る
+        </button>
+      </div>
     `;
   }, 300);
 
-  // 🎊 紙吹雪（画像）
-  setInterval(() => {
+  // 猫の紙吹雪
+  confettiTimer = setInterval(() => {
+    if (gameOver) return;
+
     const img = document.createElement("img");
     img.src = "images/toro.jpg";
+    img.className = "cat-rain";
+    img.alt = "";
 
-    img.style.position = "absolute";
-    img.style.left = Math.random() * 100 + "%";
-    img.style.top = "-10%";
-    img.style.width = "60px";
-    img.style.animation = "fall 3s linear";
+    img.style.left = Math.random() * 95 + "%";
+    img.style.top = "-80px";
+    img.style.width = (40 + Math.random() * 50) + "px";
 
     document.body.appendChild(img);
 
     setTimeout(() => img.remove(), 3000);
   }, 150);
 
-  // 🎊 CSS追加
-  const style = document.createElement("style");
-  style.innerHTML = `
-    @keyframes fall {
-      to { transform: translateY(120vh); }
-    }
-  `;
-  document.head.appendChild(style);
-
-  // 🐱 猫ばらまき
+  // 大量の猫を出現させる
   setTimeout(() => {
     for (let i = 0; i < 20; i++) {
       const img = document.createElement("img");
       img.src = "images/neko.jpg";
-      img.style.position = "absolute";
-      img.style.width = "80px";
-      img.style.top = Math.random()*100 + "%";
-      img.style.left = Math.random()*100 + "%";
+      img.alt = "";
+      img.style.position = "fixed";
+      img.style.width = "75px";
+      img.style.left = Math.random() * 95 + "%";
+      img.style.top = Math.random() * 90 + "%";
+      img.style.transform = "rotate(" + Math.random() * 360 + "deg)";
+      img.style.zIndex = "3";
+      img.style.pointerEvents = "none";
       document.body.appendChild(img);
     }
   }, 1000);
 
-  // 😂 祝いすぎテキスト
+  // 最終画面に切り替わった後も紙吹雪は継続
+  // 15秒後に停止
   setTimeout(() => {
-    document.body.innerHTML += `<h2>祝え祝えーー！！！！！！</h2>`;
-  }, 2000);
-
-  // 🎉 最終画面
-  setTimeout(() => {
-    document.body.innerHTML = `
-      <h1 style="font-size:50px;">🎉🎉🎉おめでとう🎉🎉🎉 ちなみに合言葉は「rodo」</h1>
-      <p>やりますねぇ！</p>
-      <button onclick="location.href='index.html'" style="
-        padding:15px 30px;
-        font-size:18px;
-        border:none;
-        border-radius:10px;
-        cursor:pointer;
-      ">
-        戻る
-      </button>
-    `;
-  }, 6000);
+    clearInterval(confettiTimer);
+  }, 15000);
 }
 
-// 😈 押すなボタン
+// 押すなボタン
 setTimeout(() => {
+  if (cleared || gameOver) return;
+
   const btn = document.createElement("button");
+  btn.id = "yamero";
   btn.innerText = "押すな";
 
-  btn.style.position = "fixed";
-  btn.style.bottom = "20px";
-  btn.style.right = "20px";
-  btn.style.padding = "15px 25px";
-  btn.style.fontSize = "18px";
-  btn.style.background = "red";
-  btn.style.color = "white";
-  btn.style.border = "none";
-  btn.style.cursor = "pointer";
-
   document.body.appendChild(btn);
-
   btn.addEventListener("click", pressYamero);
-
 }, 3000);
 
-// 💀 ゲームオーバー
+// ゲームオーバー
 function pressYamero() {
+  if (cleared || gameOver) return;
+  gameOver = true;
+
+  clearInterval(confettiTimer);
 
   const messages = [
     "押すなって言ったよね？😅",
     "はい、負け～ｗｗｗｗｗｗｗｗ",
     "好奇心って、怖いよね",
+    
   ];
 
   const msg = messages[Math.floor(Math.random() * messages.length)];
 
+  bgm.pause();
+
   document.body.style.background = "white";
+
   setTimeout(() => {
     document.body.style.background = "black";
   }, 100);
 
   document.body.innerHTML = `
-    <h1 style="color:red; font-size:50px;">ゲームオーバー！</h1>
-    <p style="font-size:20px;">${msg}</p>
-    
-    <button onclick="location.reload()" style="
-      margin-top:20px;
-      padding:15px 30px;
-      font-size:18px;
-      background:white;
-      border:none;
-      border-radius:10px;
-      cursor:pointer;
+    <div style="
+      padding:40px 15px;
+      margin-top:10vh;
     ">
-      リトライ
-    </button>
+      <h1 style="
+        color:red;
+        font-size:clamp(35px, 7vw, 60px);
+      ">
+        💀ゲームオーバー！💀
+      </h1>
+
+      <p style="font-size:22px;">
+        ${msg}
+      </p>
+
+      <p style="font-size:50px;">🐈</p>
+
+      <button onclick="location.reload()" style="
+        margin-top:20px;
+        padding:15px 30px;
+        font-size:20px;
+        background:white;
+        color:black;
+        border:none;
+        border-radius:10px;
+        cursor:pointer;
+      ">
+        リトライ
+      </button>
+    </div>
   `;
 }
 </script>
