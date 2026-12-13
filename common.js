@@ -81,6 +81,15 @@ window.addEventListener("load", () => {
     let x = 0, y = 0;
     let idleTimer;
 
+    // 保存済みの画像を読み込む
+    const savedImage = localStorage.getItem("rodoCursorImage");
+
+    // 選択画像を保存
+    let currentCursorImage = savedImage || "images/neko.jpg";
+
+    img.src = currentCursorImage;
+
+    // マウス移動
     document.addEventListener("mousemove", (e) => {
       x += (e.clientX - x) * 0.15;
       y += (e.clientY - y) * 0.15;
@@ -88,18 +97,37 @@ window.addEventListener("load", () => {
       img.style.left = (x + 15) + "px";
       img.style.top = (y + 15) + "px";
 
-      img.src = "images/neko.jpg";
+      // 動いている間は選択画像に戻す
+      img.src = currentCursorImage;
 
       clearTimeout(idleTimer);
+
+      // 3秒放置したらおじいちゃん！
       idleTimer = setTimeout(() => {
         img.src = "images/zizii.jpg";
       }, 3000);
     });
 
+    // 起動後も3秒放置でおじいちゃん
     idleTimer = setTimeout(() => {
       img.src = "images/zizii.jpg";
     }, 3000);
+
+    // カーソル変更時に選択画像も更新
+    window.updateRodoCursor = (image) => {
+  currentCursorImage = image;
+  img.src = image;
+
+  localStorage.setItem("rodoCursorImage", image);
+
+  clearTimeout(idleTimer);
+
+  idleTimer = setTimeout(() => {
+    img.src = "images/zizii.jpg";
+  }, 3000);
+};
   }
+
 
   // ===== クリックSE =====
   if (se) {

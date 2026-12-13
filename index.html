@@ -258,6 +258,342 @@ opacity: 0;
   color: #e05b99;
   margin: 5px 0;
 }
+
+/* =========================
+   ロド・ノベルゲーム
+========================= */
+
+/* 通知 */
+
+/* ノベルゲーム背景 */
+#rod-novel-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(20, 13, 30, 0.86);
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+#rod-novel-overlay.show {
+  display: flex;
+}
+
+/* ゲーム画面 */
+#rod-novel {
+  position: relative;
+  width: min(100%, 760px);
+  height: min(90vh, 650px);
+  min-height: 440px;
+  overflow: hidden;
+  border: 4px solid #e9a1bd;
+  border-radius: 20px;
+
+  background: #f8e6ef;
+
+  box-shadow: 0 10px 40px #0008;
+}
+
+/* 背景の飾り */
+#rod-novel::before {
+  content: "✦";
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  color: #fff;
+  font-size: 28px;
+  opacity: 0.7;
+}
+
+#rod-novel::after {
+  content: "✧";
+  position: absolute;
+  top: 70px;
+  right: 30px;
+  color: #fff;
+  font-size: 35px;
+  opacity: 0.7;
+}
+
+/* 立ち絵 */
+#rod-character-area {
+  position: absolute;
+  inset: 0 0 145px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+#rod-character {
+  max-width: 85%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 8px #0003);
+  animation: rodAppear 0.5s ease;
+}
+
+#rod-character-fallback {
+  font-size: 150px;
+  padding-bottom: 20px;
+  animation: rodAppear 0.5s ease;
+}
+
+@keyframes rodAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 会話ウィンドウ */
+#rod-novel-window {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: 12px;
+  z-index: 2;
+  padding: 17px;
+  background: rgba(255, 247, 251, 0.97);
+  border: 3px solid #e9a1bd;
+  border-radius: 17px;
+  box-shadow: 0 4px 15px #0003;
+}
+
+#rod-novel-name {
+  display: inline-block;
+  background: #e98eb1;
+  color: white;
+  padding: 5px 17px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+
+#rod-novel-text {
+  color: #704458;
+  font-size: 15px;
+  line-height: 1.8;
+  min-height: 54px;
+  white-space: pre-wrap;
+}
+
+#rod-novel-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.rod-choice {
+  width: 100%;
+  border: 2px solid #e9a1bd;
+  border-radius: 12px;
+  padding: 10px;
+  background: #fff;
+  color: #704458;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: inherit;
+  transition: 0.2s;
+}
+
+.rod-choice:hover {
+  background: #ffe2ee;
+  transform: translateY(-2px);
+}
+
+#rod-novel-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 5;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  background: #fff;
+  color: #a36b82;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* スマホ */
+@media (max-width: 500px) {
+  #rod-novel {
+    height: 85vh;
+    min-height: 420px;
+  }
+
+  #rod-character-area {
+    bottom: 210px;
+  }
+
+  #rod-character {
+    max-width: 95%;
+  }
+
+  #rod-novel-window {
+    padding: 13px;
+  }
+
+  #rod-novel-text {
+    font-size: 14px;
+  }
+}
+
+/* 通知 */
+#rod-notification {
+  position: fixed;
+  top: -150px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: min(90%, 420px);
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  z-index: 9998;
+
+  background: linear-gradient(135deg, #fff0f6, #ffe0ed);
+  border: 3px solid #e99ab9;
+  border-radius: 18px;
+
+  padding: 14px 42px 14px 14px;
+
+  box-shadow: 0 5px 20px #0003;
+  cursor: pointer;
+  transition: top 0.6s ease;
+
+  color: #75445a;
+  font-family: inherit;
+}
+
+#rod-notification.show {
+  top: 18px;
+}
+
+/* 左側アイコン */
+#rod-notification-icon {
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  object-fit: contain;
+
+  background: #f9d5e4;
+  border-radius: 14px;
+  padding: 5px;
+  box-sizing: border-box;
+}
+
+/* 右側の文字 */
+#rod-notification-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+  min-width: 0;
+}
+
+#rod-notification strong {
+  color: #d45c91;
+  font-size: 14px;
+}
+
+#rod-notification span {
+  font-size: 14px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+#rod-notification small {
+  font-size: 11px;
+  color: #b17b91;
+}
+
+/* 閉じるボタン */
+#rod-notification-close {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+
+  border: none;
+  background: none;
+  color: #a36b82;
+
+  font-size: 22px;
+  cursor: pointer;
+}
+
+
+/* カーソル着せ替え画面 */
+.cursor-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e9a1bd;
+  border-radius: 12px;
+  background: white;
+  color: #704458;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cursor-option:hover {
+  background: #ffe2ee;
+  transform: scale(1.03);
+}
+
+.cursor-option img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+.cursor-option span {
+  font-size: 14px;
+}
+/* 合言葉画面の閉じるボタン */
+#secretClose {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+
+  border: none;
+  background: transparent;
+  color: white;
+
+  font-size: 28px;
+  font-weight: normal;
+  cursor: pointer;
+
+  padding: 0;
+  line-height: 1;
+
+  transition: 0.2s;
+}
+
+#secretClose:hover {
+  color: white;
+  transform: scale(1.2);
+}
 </style>
 </head>
 
@@ -294,17 +630,86 @@ opacity: 0;
     もっと見る
   </button>
 </div>
+
 <!-- 隠し入力欄 -->
 <div id="secretBox">
+
+  <button id="secretClose" aria-label="閉じる">×</button>
+
   <p style="color:white;">合言葉は？</p>
-  <input id="secretInput" style="padding:10px; font-size:16px; border:none; border-radius:10px;">
-  <button onclick="checkSecret()" style="margin-left:10px; padding:10px 15px; border:none; border-radius:10px;">OK</button>
+
+  <input id="secretInput"
+    style="padding:10px; font-size:16px; border:none; border-radius:10px;">
+
+  <button onclick="checkSecret()"
+    style="margin-left:10px; padding:10px 15px; border:none; border-radius:10px;">
+    OK
+  </button>
+
+
 </div>
 
 <img id="rodoCursor" src="images/neko.jpg">
 <img id="roroaRun" src="images/roroa.png">
 
 <div id="roroaBubble"></div>
+
+
+
+<!-- 通知 -->
+
+<!-- 通知 -->
+<div id="rod-notification" role="button" tabindex="0">
+
+  <img id="rod-notification-icon"
+       src="images/neko.jpg"
+       alt="通知アイコン">
+
+  <div id="rod-notification-content">
+    <strong>● 通知</strong>
+    <span id="rod-notification-text">何か</span>
+    <small>伊藤ロドリゲスより</small>
+  </div>
+
+  <button id="rod-notification-close"
+          aria-label="通知を閉じる">×</button>
+
+</div>
+
+<!-- ノベルゲーム画面 -->
+<div id="rod-novel-overlay">
+  <div id="rod-novel">
+
+    <button id="rod-novel-close"
+            aria-label="会話を閉じる">×</button>
+
+    <!-- キャラクター立ち絵 -->
+    <div id="rod-character-area">
+      <img
+        id="rod-character"
+        src="images/rod-standing.png"
+        alt="ロドの立ち絵"
+        onerror="this.style.display='none'; document.getElementById('rod-character-fallback').style.display='block';"
+      >
+      <div id="rod-character-fallback" style="display:none;">
+        🐱
+      </div>
+    </div>
+
+    <!-- 会話ウィンドウ -->
+    <div id="rod-novel-window">
+      <div id="rod-novel-name">伊藤ロドリゲス</div>
+
+      <div id="rod-novel-text">
+        やっほー！！来てくれたんだね！
+      </div>
+
+      <div id="rod-novel-choices"></div>
+    </div>
+
+  </div>
+</div>
+
 <script>
 // 🎮 隠しゲーム
 document.getElementById("secretGameBtn").addEventListener("click", () => {
@@ -569,6 +974,387 @@ fetch("./news.json")
 
 moreBtn.addEventListener("click", showNews);
 
+// =========================
+// ロドのノベルゲームシステム
+// =========================
+
+const notification = document.getElementById("rod-notification");
+const notificationText = document.getElementById("rod-notification-text");
+const novelOverlay = document.getElementById("rod-novel-overlay");
+
+// =========================
+// 会話画面の×ボタン
+// =========================
+
+document.getElementById("rod-novel-close")
+  .addEventListener("click", () => {
+    novelOverlay.classList.remove("show");
+  });
+
+const novelText = document.getElementById("rod-novel-text");
+const novelName = document.getElementById("rod-novel-name");
+const choicesArea = document.getElementById("rod-novel-choices");
+
+let notificationTimer;
+let hideTimer;
+let currentScenario;
+
+// =========================
+// 会話シナリオ
+// =========================
+
+const rodScenarios = [
+
+
+  {
+  notice: "お前を見てるぞ",
+  name: "ロド",
+
+  text: "ぬーん。",
+
+  choices: [
+    {
+      label: "こんにちは！",
+      messages: [
+        "よお、俺を呼んだな",
+        "え？まあいい",
+        "せっかくだからなんかしてやるよ"
+      ],
+      next: [
+        {
+          label: "イラスト描いて",
+          reply: "は、もしや金くれるの！？まいどーｗｗ",
+          url: "https://skeb.jp/@yoshitatsu_iei"
+        },
+        {
+  label: "カーソルの画像変えて",
+  messages: [
+    "びびでばびでぶー！！"
+  ],
+  next: [
+    {
+      label: "画像を選択する",
+      reply: "",
+      cursorPicker: true
+    }
+  ]
+},
+        {
+          label: "応援して",
+          reply: "がんば"
+        }
+      ]
+    },
+    {
+  label: "帰れ",
+  reply: "ち、わかったよ。",
+  end: true
+}
+  ]
+}
+]
+// =========================
+// 通知を表示
+// =========================
+
+function showRodNotification() {
+  currentScenario = rodScenarios[0];
+
+  notificationText.textContent = currentScenario.notice;
+  notification.classList.add("show");
+
+  clearTimeout(hideTimer);
+
+  hideTimer = setTimeout(() => {
+    notification.classList.remove("show");
+  }, 10000);
+}
+// 通知をクリックしたら会話を開く
+notification.addEventListener("click", (event) => {
+  if (event.target.id === "rod-notification-close") {
+    return;
+  }
+
+  openRodNovel();
+});
+
+// キーボード操作にも対応
+notification.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    openRodNovel();
+  }
+});
+
+// ×ボタンで通知を閉じる
+document.getElementById("rod-notification-close")
+  .addEventListener("click", () => {
+    notification.classList.remove("show");
+    clearTimeout(hideTimer);
+  });
+// =========================
+// 会話画面を開く
+// =========================
+
+function openRodNovel() {
+  clearTimeout(hideTimer);
+  notification.classList.remove("show");
+
+  if (!currentScenario) return;
+
+  // ★ ノベルゲーム画面を表示する
+  novelOverlay.classList.add("show");
+
+  // キャラクターと名前欄を表示
+  document.getElementById("rod-character-area").style.display = "flex";
+  novelName.style.display = "inline-block";
+
+  // 会話を開始
+  showDialogue(
+    currentScenario.text,
+    currentScenario.choices
+  );
+}
+
+
+// =========================
+// セリフと選択肢を表示
+// =========================
+
+function showDialogue(message, choices) {
+  novelText.textContent = message;
+  choicesArea.innerHTML = "";
+
+  choices.forEach((choice) => {
+    const button = document.createElement("button");
+
+    button.className = "rod-choice";
+    button.textContent = choice.label;
+
+    button.addEventListener("click", () => {
+
+      if (choice.url) {
+  novelText.textContent = choice.reply;
+  choicesArea.innerHTML = "";
+
+  setTimeout(() => {
+    window.location.href = choice.url;
+  }, 2000);
+
+  return;
+}
+// カーソル選択画面を開く
+if (choice.cursorPicker) {
+  novelText.textContent = choice.reply;
+  choicesArea.innerHTML = "";
+
+  setTimeout(() => {
+    showCursorPicker();
+  }, 1000);
+
+  return;
+}
+      // 連続セリフ
+      if (choice.messages) {
+        showMessageSequence(
+          choice.messages,
+          choice.next || []
+        );
+        return;
+      }
+
+      // 次の選択肢がある場合
+      if (choice.next) {
+        showDialogue(choice.reply, choice.next);
+        return;
+      }
+
+      // 通常の返答
+      // 通常の返答
+if (choice.end) {
+  novelText.textContent = choice.reply;
+  choicesArea.innerHTML = "";
+
+  setTimeout(() => {
+    novelOverlay.classList.remove("show");
+  }, 5000);
+
+  return;
+}
+
+showDialogue(choice.reply, [
+  {
+    label: "ばいばい",
+    reply: "see you next time.👍",
+    end: true
+  }
+]);
+    });
+
+    choicesArea.appendChild(button);
+  });
+}
+
+// =========================
+// カーソル着せ替え機能
+// =========================
+
+const cursorOptions = [
+  
+  {
+    name: "トロールフェイス",
+    image: "images/toro.jpg"
+  },
+  {
+    name: "ヒカキンさん",
+    image: "images/5FE4BCC6-1638-46ED-9E51-BFAF32BD9AEA.jpg"
+  },
+  {
+    name: "１８禁",
+    image: "images/ABB80623-4F04-45A7-B2B6-C92E756D34BC.jpg"
+  },
+  {
+    name: "デフォルトのねこ",
+    image: "images/neko.jpg"
+  }
+];
+
+// カーソル画像を変更する
+function changeCursor(image) {
+  const cursor = document.getElementById("rodoCursor");
+
+  if (!cursor) return;
+
+  // 選択した画像を保存
+  localStorage.setItem("rodoCursorImage", image);
+
+  // common.js側のカーソル設定も更新
+  if (window.updateRodoCursor) {
+    window.updateRodoCursor(image);
+  } else {
+    cursor.src = image;
+  }
+}
+// 保存されたカーソル画像を読み込む
+window.addEventListener("DOMContentLoaded", () => {
+  const savedImage = localStorage.getItem("rodoCursorImage");
+
+  if (savedImage) {
+    document.getElementById("rodoCursor").src = savedImage;
+  }
+});
+
+// 選択画面
+function showCursorPicker() {
+  // ロドの立ち絵を非表示にする
+  document.getElementById("rod-character-area").style.display = "none";
+
+  // 名前欄も非表示にする
+  novelName.style.display = "none";
+
+  // 選択画面に切り替え
+  novelText.textContent = "画像を選んでね";
+  choicesArea.innerHTML = "";
+
+  cursorOptions.forEach(option => {
+    const button = document.createElement("button");
+    button.className = "cursor-option";
+
+    const img = document.createElement("img");
+    img.src = option.image;
+    img.alt = "";
+
+    const name = document.createElement("span");
+    name.textContent = option.name;
+
+    button.append(img, name);
+
+    button.addEventListener("click", () => {
+  console.log("カーソル選択:", option.image);
+
+  changeCursor(option.image);
+
+  novelOverlay.classList.remove("show");
+
+});
+
+    choicesArea.appendChild(button);
+  });
+}
+
+
+// 合言葉画面を×で閉じる
+document.getElementById("secretClose")
+  .addEventListener("click", () => {
+    document.getElementById("secretBox").style.display = "none";
+    document.getElementById("secretInput").value = "";
+
+    document.body.style.filter = "none";
+
+    resetTimer();
+  });
+
+// 連続セリフ
+function showMessageSequence(messages, nextChoices) {
+  let index = 0;
+
+  function showNext() {
+    novelText.textContent = messages[index];
+    choicesArea.innerHTML = "";
+
+    const button = document.createElement("button");
+    button.className = "rod-choice";
+
+    index++;
+
+    if (index < messages.length) {
+      button.textContent = "▼ 次へ";
+      button.addEventListener("click", showNext);
+
+    } else {
+      button.textContent = "選択肢";
+
+      button.addEventListener("click", () => {
+        // カーソル選択専用画面に切り替える
+        if (nextChoices.length === 1 && nextChoices[0].cursorPicker) {
+          showCursorPicker();
+          return;
+        }
+
+        // 通常の選択肢
+        showDialogue(
+          messages[messages.length - 1],
+          nextChoices
+        );
+      });
+    }
+
+    choicesArea.appendChild(button);
+  }
+
+  showNext();
+}
+
+
+// =========================
+// 約60秒ごとに通知
+// =========================
+
+function scheduleRodNotification() {
+  notificationTimer = setTimeout(() => {
+    showRodNotification();
+
+    // 次回は約55～70秒後
+    scheduleRodNotification();
+  }, 25000 + Math.random() * 10000);
+}
+
+scheduleRodNotification();
+
+
 </script>
+
+
+
 </body>
 </html>
