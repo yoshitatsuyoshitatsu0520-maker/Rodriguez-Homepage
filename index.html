@@ -602,7 +602,7 @@ opacity: 0;
 <!-- 音 -->
 <audio id="bgm" src="chiisanaomochabako.mp3"></audio>
 <audio id="clickSE" src="cat.mp3" preload="auto"></audio>
-
+<audio id="notificationSE" src="notification.mp3" preload="auto"></audio>
 <h1 onclick="secret()">伊藤ロドリゲスホームページ</h1>
 
 <a href="about.html" class="button">テキトーに自己紹介</a>
@@ -698,10 +698,10 @@ opacity: 0;
 
     <!-- 会話ウィンドウ -->
     <div id="rod-novel-window">
-      <div id="rod-novel-name">伊藤ロドリゲス</div>
+      <div id="rod-novel-name">ロド</div>
 
       <div id="rod-novel-text">
-        やっほー！！来てくれたんだね！
+        
       </div>
 
       <div id="rod-novel-choices"></div>
@@ -1062,6 +1062,13 @@ function showRodNotification() {
 
   notificationText.textContent = currentScenario.notice;
   notification.classList.add("show");
+
+  // 通知効果音
+  const se = document.getElementById("notificationSE");
+  if (se) {
+    se.currentTime = 0;
+    se.play().catch(() => {});
+  }
 
   clearTimeout(hideTimer);
 
